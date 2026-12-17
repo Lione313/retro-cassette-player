@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<body style="font-family:sans-serif;background:#111;color:#fff;padding:20px">
+<p>Haz clic en cada enlace para descargar el PNG y ponlo en la raíz de tu proyecto.</p>
+<script>
+const ICON = (rx) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="${rx}" fill="#0f140d"/>
+  <rect x="6" y="14" width="52" height="36" rx="6" fill="#cc2a22"/>
+  <rect x="10" y="18" width="44" height="10" rx="2" fill="#f2ead3"/>
+  <rect x="13" y="30" width="38" height="12" rx="6" fill="#16120e"/>
+  <circle cx="22" cy="36" r="4.2" fill="#eeeeee"/><circle cx="22" cy="36" r="1.6" fill="#16120e"/>
+  <circle cx="42" cy="36" r="4.2" fill="#eeeeee"/><circle cx="42" cy="36" r="1.6" fill="#16120e"/>
+  <path d="M16 50 L20 44 H44 L48 50 Z" fill="#2a2a2e"/>
+</svg>`;
+
+// [nombre, tamaño, esquinas redondeadas]. Los de iPhone/Android van sin redondeo (el sistema lo aplica)
+[
+  ['favicon-32.png', 32, 14],
+  ['apple-touch-icon.png', 180, 0],
+  ['icon-192.png', 192, 0],
+  ['icon-512.png', 512, 0],
+].forEach(([name, size, rx]) => {
+  const img = new Image();
+  img.onload = () => {
+    const c = document.createElement('canvas');
+    c.width = c.height = size;
+    c.getContext('2d').drawImage(img, 0, 0, size, size);
+    const a = document.createElement('a');
+    a.download = name;
+    a.href = c.toDataURL('image/png');
+    a.textContent = 'Descargar ' + name + ' (' + size + 'px)';
+    a.style.cssText = 'display:block;margin:10px 0;color:#7cf';
+    document.body.append(a);
+  };
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(ICON(rx));
+});
+</script>

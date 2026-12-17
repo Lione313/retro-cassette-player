@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retro Cassete By Lionel313</title>
+    <meta name="description" content="Reproductor de música con un cassette retro en 3D hecho con Three.js y la API de iTunes.">
+
+    <!-- Iconos de la web -->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+
+    <!-- Móvil, iPhone y Android -->
+    <meta name="theme-color" content="#0f140d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Retro Cassete">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Escena 3D -->
+    <div id="canvas-container"></div>
+    <div id="tooltip"></div>
+    <div id="hint">Arrastra para rotar · Rueda para zoom · Haz clic en los botones del cassette</div>
+
+    <!-- Tarjeta "Reproduciendo ahora" -->
+    <div id="now-playing">
+        <img id="now-art" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Carátula">
+        <div class="np-text">
+            <div id="now-title">Ninguna canción seleccionada</div>
+            <div id="now-artist">Busca música abajo</div>
+            <canvas id="viz" width="140" height="28"></canvas>
+        </div>
+    </div>
+
+    <!-- Panel inferior -->
+    <div id="dock">
+        <div id="results"></div>
+
+        <div class="progress-row">
+            <span id="time-current">0:00</span>
+            <input type="range" id="progress" min="0" max="1000" value="0" step="1" disabled>
+            <span id="time-total">0:00</span>
+        </div>
+
+        <div class="main-row">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Buscar canción o artista...  ( / )" autocomplete="off">
+                <button id="search-btn" title="Buscar">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                </button>
+            </div>
+
+            <div class="controls">
+                <button class="ctrl" id="prev-btn" title="Anterior (Shift + ←)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12l8.5 6V6z"/></svg>
+                </button>
+                <button class="ctrl play" id="play-pause-btn" title="Reproducir / Pausa (Espacio)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                </button>
+                <button class="ctrl" id="next-btn" title="Siguiente (Shift + →)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 18l8.5-6L6 6z"/></svg>
+                </button>
+            </div>
+
+            <div class="volume">
+                <button class="ctrl small" id="mute-btn" title="Silenciar (M)">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05A4.5 4.5 0 0 0 16.5 12zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+                <input type="range" id="volume" min="0" max="100" value="80">
+            </div>
+        </div>
+    </div>
+
+    <audio id="audio-player" crossorigin="anonymous"></audio>
+
+    <!-- Librerías -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
